@@ -1,0 +1,15 @@
+{
+  "name": "LearnJapanGo - Personal Learning",
+  "short_name": "LearnJapanGo",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/197/197604.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

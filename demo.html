@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - LearnJapanGo Features</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1rem 3rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌸 LearnJapanGo - Belajar Bahasa Jepang</h1>
+        <p class="subtitle">Platform Pembelajaran Interaktif untuk Belajar Mandiri</p>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Fitur Lengkap</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Materi Belajar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Gratis</div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔤</div>
+                <div class="feature-title">Hiragana & Katakana</div>
+                <div class="feature-desc">Pelajari huruf dasar Jepang dengan animasi penulisan dan latihan interaktif
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✍️</div>
+                <div class="feature-title">Latihan Menulis</div>
+                <div class="feature-desc">Canvas interaktif untuk praktik menulis huruf Jepang dengan tangan</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <div class="feature-title">Kosakata Interaktif</div>
+                <div class="feature-desc">Ribuan kosakata dengan audio, romaji, dan contoh kalimat</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎴</div>
+                <div class="feature-title">Flashcard</div>
+                <div class="feature-desc">Sistem spaced repetition untuk menghafal kosakata lebih efektif</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Kuis Interaktif</div>
+                <div class="feature-desc">Berbagai jenis soal untuk menguji pemahaman Anda</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Grammar</div>
+                <div class="feature-desc">Penjelasan tata bahasa dari dasar hingga lanjutan</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <div class="feature-title">Percakapan</div>
+                <div class="feature-desc">Dialog situasi nyata untuk praktik komunikasi</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <div class="feature-title">Listening</div>
+                <div class="feature-desc">Latihan mendengar dengan audio native speaker</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <div class="feature-title">Reading</div>
+                <div class="feature-desc">Teks Jepang dengan tingkat kesulitan bertahap</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Target Harian</div>
+                <div class="feature-desc">Sistem goal harian untuk konsistensi belajar</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <div class="feature-title">Badge & Poin</div>
+                <div class="feature-desc">Gamifikasi untuk meningkatkan motivasi belajar</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Progress Tracking</div>
+                <div class="feature-desc">Pantau perkembangan belajar Anda secara detail</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <div class="feature-title">Dark Mode</div>
+                <div class="feature-desc">Tampilan gelap yang nyaman untuk belajar malam hari</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Mobile Friendly</div>
+                <div class="feature-desc">Responsif sempurna di HP, tablet, dan desktop</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔖</div>
+                <div class="feature-title">Bookmark</div>
+                <div class="feature-desc">Simpan materi favorit untuk dipelajari ulang</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Catatan Pribadi</div>
+                <div class="feature-desc">Buat catatan untuk tips dan kesalahan umum</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Siap Memulai Perjalanan Belajar Bahasa Jepang?</h2>
+            <p style="margin-top: 1rem; opacity: 0.9;">Semua fitur gratis, tidak perlu login, dan data tersimpan lokal
+                di browser Anda</p>
+            <a href="index.html" class="cta-button">🌸 Mulai Belajar Sekarang</a>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">
+                💡 Tips: Bookmark halaman ini dan belajar minimal 15 menit setiap hari untuk hasil maksimal!
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

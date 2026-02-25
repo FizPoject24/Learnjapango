@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnJapanGo - Belajar Bahasa Jepang Personal</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description"
+        content="Platform pembelajaran bahasa Jepang personal dengan sistem login dan tracking progress">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">🌸</div>
+                <h1>LearnJapanGo</h1>
+                <p>Platform Belajar Bahasa Jepang Personal</p>
+            </div>
+
+            <div class="login-form">
+                <h2>Masuk ke Akun</h2>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password"
+                        autocomplete="current-password">
+                </div>
+                <div class="form-error" id="loginError"></div>
+                <button class="btn btn-primary btn-large btn-block" id="loginBtn">
+                    <span>Masuk</span>
+                    <span class="btn-icon">→</span>
+                </button>
+                <div class="login-hint">
+                    💡 Demo: username: <code>user1</code> | password: <code>12345678</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div class="main-app" id="mainApp" style="display: none;">
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-text">LearnJapanGo</span>
+                    <span class="brand-icon">🌸</span>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <div class="user-profile-menu">
+                        <button class="user-profile" id="userProfileBtn">
+                            <div class="user-level-badge" id="navUserLevel">Lv. 1</div>
+                            <span class="user-avatar">👤</span>
+                            <div class="user-info-mini">
+                                <span class="user-name" id="userName">User</span>
+                                <div class="user-exp-bar-mini">
+                                    <div class="exp-fill-mini" id="navExpFill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-item nav-link active" data-page="dashboard">🏠 Dashboard</div>
+                            <div class="dropdown-item nav-link" data-page="lessons">📚 Materi Belajar</div>
+                            <div class="dropdown-item nav-link" data-page="vocabulary">📖 Buku Kosakata</div>
+                            <div class="dropdown-item nav-link" data-page="practice">🎯 Latihan Seru</div>
+                            <div class="dropdown-item nav-link" data-page="history">📜 Riwayat Belajar</div>
+                            <div class="dropdown-divider"
+                                style="height: 1px; background: var(--border-color); margin: 5px 0;"></div>
+                            <div class="dropdown-item" id="navProfileBtn">👤 Profil Saya</div>
+                            <div class="dropdown-item" id="settingsBtn">⚙️ Pengaturan</div>
+                            <div class="dropdown-item nav-link" data-page="help-center">🤖 Pusat Bantuan</div>
+                            <div class="dropdown-item" id="logoutBtn">🚪 Keluar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboardPage">
+            <div class="container">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <h1>Selamat Datang, <span id="welcomeName">User</span>! 👋</h1>
+                    <p class="welcome-subtitle">Mari lanjutkan perjalanan belajar bahasa Jepang hari ini</p>
+                </section>
+
+                <!-- Daily Target -->
+                <section class="daily-target-section">
+                    <div class="daily-target-card">
+                        <div class="daily-header">
+                            <h3>🎯 Target Belajar Hari Ini</h3>
+                            <button class="btn-icon-only" id="editTargetBtn">⚙️</button>
+                        </div>
+                        <div class="target-progress">
+                            <div class="progress-circle" id="dailyProgressCircle">
+                                <svg width="120" height="120">
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="60" cy="60" r="54" class="progress-bg"></circle>
+                                    <circle cx="60" cy="60" r="54" class="progress-bar" id="progressCircle"></circle>
+                                    <text x="60" y="60" class="progress-text" id="progressPercent">0%</text>
+                                </svg>
+                            </div>
+                            <div class="target-details">
+                                <div class="target-item">
+                                    <span class="target-icon">📚</span>
+                                    <span class="target-label">Kosakata Baru</span>
+                                    <span class="target-value"><span id="vocabProgress">0</span>/<span
+                                            id="vocabTarget">10</span></span>
+                                </div>
+                                <div class="target-item">
+                                    <span class="target-icon">✍️</span>
+                                    <span class="target-label">Latihan Menulis</span>
+                                    <span class="target-value"><span id="writeProgress">0</span>/<span
+                                            id="writeTarget">5</span></span>
+                                </div>
+                                <div class="target-item">
+                                    <span class="target-icon">🎯</span>
+                                    <span class="target-label">Kuis Selesai</span>
+                                    <span class="target-value"><span id="quizProgress">0</span>/<span
+                                            id="quizTarget">1</span></span>
+                                </div>
+                                <div class="target-item">
+                                    <span class="target-icon">🎴</span>
+                                    <span class="target-label">Review Flashcard</span>
+                                    <span class="target-value"><span id="flashcardProgress">0</span>/<span
+                                            id="flashcardTarget">20</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="streak-info">
+                            <span class="streak-badge">🔥 Streak: <strong id="streakDays">0</strong> hari</span>
+                            <span class="study-time">⏱️ Waktu belajar hari ini: <strong id="todayStudyTime">0</strong>
+                                menit</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <section class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalVocab">0</div>
+                            <div class="stat-label">Total Kosakata</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="completedLessons">0</div>
+                            <div class="stat-label">Materi Selesai</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="avgQuizScore">0%</div>
+                            <div class="stat-label">Rata-rata Kuis</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalStudyTime">0h</div>
+                            <div class="stat-label">Total Waktu Belajar</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Continue Learning -->
+                <section class="continue-learning">
+                    <h2>📖 Lanjutkan Belajar</h2>
+                    <div class="recent-lessons" id="recentLessons">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Bookmarks -->
+                <section class="bookmarks-section">
+                    <div class="section-header-inline">
+                        <h2>🔖 Materi yang Disimpan</h2>
+                        <a href="#" class="link-view-all">Lihat Semua →</a>
+                    </div>
+                    <div class="bookmarks-grid" id="dashboardBookmarks">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Leaderboard Section -->
+                <section class="leaderboard-section">
+                    <div class="section-header-inline">
+                        <h2>🏆 Papan Peringkat Lokal</h2>
+                    </div>
+                    <div class="leaderboard-card card">
+                        <div class="leaderboard-list" id="leaderboardList">
+                            <!-- Leaderboard items will be here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Lessons Page -->
+        <div class="page" id="lessonsPage">
+            <div class="container">
+
+
+                <h1>📚 Materi Pembelajaran</h1>
+
+                <div class="lessons-filter">
+                    <button class="filter-btn active" data-type="all">Semua</button>
+                    <button class="filter-btn" data-type="hiragana">Hiragana</button>
+                    <button class="filter-btn" data-type="katakana">Katakana</button>
+                    <button class="filter-btn" data-type="grammar">Grammar</button>
+                    <button class="filter-btn" data-type="conversation">Percakapan</button>
+                </div>
+
+                <div class="lessons-grid" id="lessonsGrid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Vocabulary Page -->
+        <div class="page" id="vocabularyPage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>📖 Kosakata Pribadi</h1>
+                    <button class="btn btn-primary" id="addVocabBtn">+ Tambah Kosakata</button>
+                </div>
+
+                <div class="vocab-search">
+                    <input type="text" id="vocabSearch" placeholder="🔍 Cari kosakata...">
+                    <select id="vocabFilter">
+                        <option value="all">Semua Kategori</option>
+                        <option value="greetings">Salam</option>
+                        <option value="people">Orang</option>
+                        <option value="objects">Benda</option>
+                        <option value="verbs">Kata Kerja</option>
+                        <option value="adjectives">Kata Sifat</option>
+                    </select>
+                </div>
+
+                <div class="vocab-list" id="vocabList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Page -->
+        <div class="page" id="practicePage">
+            <div class="container">
+                <h1>✍️ Latihan</h1>
+
+                <div class="practice-grid">
+                    <div class="practice-card" data-practice="writing">
+                        <div class="practice-icon">✍️</div>
+                        <h3>Latihan Menulis</h3>
+                        <p>Tulis huruf Jepang dengan canvas interaktif</p>
+                        <button class="btn btn-primary">Mulai Latihan</button>
+                    </div>
+
+                    <div class="practice-card" data-practice="flashcard">
+                        <div class="practice-icon">🎴</div>
+                        <h3>Flashcard</h3>
+                        <p>Hafal kosakata dengan sistem pengulangan</p>
+                        <button class="btn btn-primary">Buka Flashcard</button>
+                    </div>
+
+                    <div class="practice-card" data-practice="quiz">
+                        <div class="practice-icon">🎯</div>
+                        <h3>Kuis Mandiri</h3>
+                        <p>Uji pemahaman dengan berbagai jenis soal</p>
+                        <button class="btn btn-primary">Mulai Kuis</button>
+                    </div>
+
+                    <div class="practice-card" data-practice="jlpt">
+                        <div class="practice-icon">📝</div>
+                        <h3>Simulasi JLPT</h3>
+                        <p>Latihan soal N5/N4 untuk persiapan ujian</p>
+                        <button class="btn btn-primary">Mulai Simulasi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div class="page" id="historyPage">
+            <div class="container">
+                <h1>📜 Riwayat Belajar</h1>
+
+                <div class="history-stats">
+                    <div class="history-stat">
+                        <span class="stat-label">Total Sesi Belajar</span>
+                        <span class="stat-value" id="totalSessions">0</span>
+                    </div>
+                    <div class="history-stat">
+                        <span class="stat-label">Materi Dipelajari</span>
+                        <span class="stat-value" id="totalMaterials">0</span>
+                    </div>
+                    <div class="history-stat">
+                        <span class="stat-label">Kuis Diselesaikan</span>
+                        <span class="stat-value" id="totalQuizzes">0</span>
+                    </div>
+                </div>
+
+                <div class="history-timeline" id="historyTimeline">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Center Page -->
+        <div class="page" id="help-centerPage">
+            <div class="container help-center-container">
+                <div class="help-header-section">
+                    <h1>🤖 Pusat Bantuan & Pelatih AI</h1>
+                    <p>Tanyakan apapun tentang materi atau fitur LearnJapanGo!</p>
+                </div>
+
+                <div class="help-chat-wrapper card">
+                    <div class="ai-chat-bg"></div> <!-- Animated Background -->
+                    <div class="ai-chat-header">
+                        <span>🤖 Panduan Belajar Digital</span>
+                    </div>
+                    <div class="ai-chat-messages" id="aiChatMessages">
+                        <div class="ai-message bot">Halo! Selamat datang di Pusat Bantuan. Saya di sini untuk membantu
+                            Anda memahami fitur-fitur LearnJapanGo atau menerjemahkan kalimat. Pilih topik di bawah ini!
+                            🌸</div>
+                    </div>
+                    <div class="ai-chat-suggestions" id="aiChatSuggestions">
+                        <!-- FAQ suggestions will be injected here -->
+                    </div>
+                    <div class="ai-chat-input-area">
+                        <input type="text" id="aiChatInput"
+                            placeholder="Ketik pertanyaan atau kata untuk diterjemahkan...">
+                        <button id="aiChatSend">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profilePage">
+            <div class="container">
+                <div class="profile-grid">
+                    <div class="profile-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar-large">👤</div>
+                            <h2 id="profileNameDisplay">User Name</h2>
+                            <p class="profile-username" id="profileUsernameDisplay">@username</p>
+                            <div class="profile-level-info">
+                                <div class="level-badge" id="profileLevel">Level 1</div>
+                                <div class="exp-info">
+                                    <span id="profileExpText">0 / 100 EXP</span>
+                                    <div class="exp-bar">
+                                        <div class="exp-fill" id="profileExpFill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile-stats-grid">
+                                <div class="profile-stat-item">
+                                    <span class="stat-val" id="profileStreak">0</span>
+                                    <span class="stat-lbl">Streak</span>
+                                </div>
+                                <div class="profile-stat-item">
+                                    <span class="stat-val" id="profileBadgesCount">0</span>
+                                    <span class="stat-lbl">Badges</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="badges-section card">
+                            <h3>🏅 Lencana & Pencapaian</h3>
+                            <div class="badges-grid" id="badgesDisplay">
+                                <!-- Badges will be here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-main">
+                        <div class="stats-overview card">
+                            <h3>📊 Statistik Progress</h3>
+                            <div class="chart-container">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="learning-calendar card">
+                            <div class="calendar-header">
+                                <h3>📅 Kalender Belajar</h3>
+                                <div class="calendar-nav">
+                                    <button id="prevMonth">&lt;</button>
+                                    <span id="calendarMonth">Februari 2026</span>
+                                    <button id="nextMonth">&gt;</button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                <!-- Calendar will be here -->
+                            </div>
+                        </div>
+
+                        <div class="weekly-targets card">
+                            <h3>🎯 Target Mingguan</h3>
+                            <div id="weeklyTargetsList">
+                                <!-- Target items -->
+                            </div>
+                        </div>
+
+                        <div class="account-settings card">
+                            <h3>🔐 Pengaturan Akun</h3>
+                            <form id="profileAccountForm">
+                                <div class="form-group">
+                                    <label>Nama Lengkap</label>
+                                    <input type="text" id="editDisplayName" placeholder="Nama Anda">
+                                </div>
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" id="editUsername" placeholder="Username baru">
+                                </div>
+                                <div class="form-group">
+                                    <label>Password Baru</label>
+                                    <input type="password" id="editPassword"
+                                        placeholder="Password baru (jika ingin diubah)">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Simpan Perubahan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Lesson Detail Modal -->
+    <div class="modal" id="lessonModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body" id="lessonModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Writing Practice Modal -->
+    <div class="modal" id="writingModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>✍️ Latihan Menulis Hiragana/Katakana</h2>
+                <div class="writing-practice">
+                    <div class="writing-instructions">
+                        <div class="target-preview">
+                            <span id="targetCharDisplay">あ</span>
+                            <span id="targetRomajiDisplay">a</span>
+                        </div>
+                        <p>Gambarkan huruf di atas pada kotak di bawah ini.</p>
+                        <div class="writing-score" id="writingScoreDisplay" style="display: none;">
+                            Skor Kemiripan: <span id="writingScore">0%</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <div class="canvas-wrapper">
+                            <canvas id="writingCanvas" width="400" height="400"></canvas>
+                        </div>
+                        <div class="canvas-controls">
+                            <button class="btn btn-secondary" id="clearCanvas">Hapus</button>
+                            <button class="btn btn-primary" id="checkWriting">Periksa</button>
+                            <button class="btn btn-secondary" id="nextCharacter">Ganti Huruf</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcard Modal -->
+    <div class="modal" id="flashcardModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>🎴 Flashcard Kosakata</h2>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-front">
+                            <div class="flashcard-word" id="flashcardWord">こんにちは</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-meaning" id="flashcardMeaning">Halo / Selamat siang</div>
+                            <div class="flashcard-romaji" id="flashcardRomaji">konnichiwa</div>
+                        </div>
+                    </div>
+                    <div class="flashcard-audio-container">
+                        <button class="btn-audio-large" id="flashcardAudio">
+                            <span class="icon">🔊</span> Dengarkan Pengucapan
+                        </button>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="btn btn-secondary" id="flashcardHard">Sulit</button>
+                        <button class="btn btn-primary" id="flashcardGood">Baik</button>
+                        <button class="btn btn-success" id="flashcardEasy">Mudah</button>
+                    </div>
+                    <div class="flashcard-progress">
+                        <span id="flashcardCounter">1/20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vocabulary Modal -->
+    <div class="modal" id="addVocabModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>➕ Tambah Kosakata Baru</h2>
+                <form id="addVocabForm">
+                    <div class="form-group">
+                        <label>Kata (Jepang)</label>
+                        <input type="text" id="newVocabWord" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Romaji</label>
+                        <input type="text" id="newVocabRomaji" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Arti (Indonesia)</label>
+                        <input type="text" id="newVocabMeaning" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="newVocabCategory">
+                            <option value="greetings">Salam</option>
+                            <option value="people">Orang</option>
+                            <option value="objects">Benda</option>
+                            <option value="verbs">Kata Kerja</option>
+                            <option value="adjectives">Kata Sifat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contoh Kalimat (Opsional)</label>
+                        <textarea id="newVocabExample" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Simpan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>⚙️ Pengaturan</h2>
+                <div class="settings-section">
+                    <h3>Target Belajar Harian</h3>
+                    <div class="form-group">
+                        <label>Kosakata Baru per Hari</label>
+                        <input type="number" id="settingVocabTarget" min="1" max="50" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Latihan Menulis per Hari</label>
+                        <input type="number" id="settingWriteTarget" min="1" max="20" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Kuis per Hari</label>
+                        <input type="number" id="settingQuizTarget" min="1" max="10" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Flashcard per Hari</label>
+                        <input type="number" id="settingFlashcardTarget" min="5" max="100" value="20">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Suara & Audio</h3>
+                    <div class="form-group">
+                        <label>Jenis Suara (TTS)</label>
+                        <select id="settingVoiceGender">
+                            <option value="female">Perempuan (Default)</option>
+                            <option value="male">Laki-laki</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Tampilan & Tema</h3>
+                    <div class="form-group">
+                        <label>Pilihan Tema</label>
+                        <select id="settingTheme">
+                            <option value="light">Terang (Default)</option>
+                            <option value="dark">Gelap</option>
+                            <option value="sakura">Sakura 🌸</option>
+                            <option value="anime">Anime 🎮</option>
+                            <option value="minimal">Minimalis ⚪</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Pengingat Belajar</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="settingReminder">
+                            Aktifkan pengingat harian
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Waktu Pengingat</label>
+                        <input type="time" id="settingReminderTime" value="19:00">
+                    </div>
+                </div>
+                <div class="settings-section danger-zone">
+                    <h3>⚠️ Zona Berbahaya</h3>
+                    <button class="btn btn-danger" id="resetProgressBtn">Reset Semua Progress</button>
+                </div>
+                <button class="btn btn-primary btn-block" id="saveSettingsBtn">Simpan Pengaturan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div id="quizStartScreen">
+                    <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">🎯 Kuis Mandiri</h2>
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <p style="color: var(--text-secondary); font-size: 1.1rem;">Uji pemahaman Anda dengan kuis acak
+                            dari materi yang telah dipelajari.</p>
+                    </div>
+                    <div style="display: grid; gap: 15px; max-width: 400px; margin: 0 auto;">
+                        <button class="btn btn-primary btn-large btn-block" id="startQuizBtn">Mulai Kuis
+                            Sekarang</button>
+                    </div>
+                </div>
+
+                <div id="quizQuestionScreen" style="display: none;">
+                    <div class="quiz-header">
+                        <div class="quiz-progress-bar-container">
+                            <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%"></div>
+                        </div>
+                        <div class="quiz-info-row">
+                            <span id="quizQuestionCounter">Soal 1/10</span>
+                            <span id="quizTimer">⏱️ 00:00</span>
+                        </div>
+                    </div>
+                    <div class="quiz-question-container">
+                        <h3 id="quizQuestionText" style="font-size: 1.5rem; margin-bottom: 2rem; text-align: center;">
+                            Pertanyaan?</h3>
+                        <div class="quiz-options-grid" id="quizOptions">
+                            <!-- Options will be here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quizResultScreen" style="display: none; text-align: center;">
+                    <div id="quizResultIcon" style="font-size: 5rem; margin-bottom: 1rem;">🏆</div>
+                    <h2 id="quizResultTitle">Luar Biasa!</h2>
+                    <p id="quizResultText" style="margin-bottom: 2rem;">Anda menjawab 8 dari 10 soal dengan benar.</p>
+                    <div class="quiz-score-circle">
+                        <span id="quizFinalScore">80</span>
+                    </div>
+                    <div style="margin-top: 3rem;">
+                        <button class="btn btn-primary btn-large" id="finishQuizBtn">Kembali ke Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JLPT Simulation Modal -->
+    <div class="modal" id="jlptModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div id="jlptStartScreen">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <span style="font-size: 4rem;">📝</span>
+                        <h2 style="font-size: 2.5rem; margin-top: 1rem;">Simulasi JLPT N5</h2>
+                        <p style="color: var(--text-secondary); max-width: 500px; margin: 1rem auto;">
+                            Tes komprehensif berdasarkan materi yang telah Anda pelajari.
+                            Terdiri dari bagian Kosakata dan Tata Bahasa.
+                        </p>
+                    </div>
+
+                    <div class="jlpt-requirements"
+                        style="margin-bottom: 2rem; padding: 1.5rem; background: var(--bg-secondary); border-radius: var(--radius-xl); border: 1px solid var(--border-color);">
+                        <h4 style="margin-bottom: 1rem;">📋 Detail Ujian:</h4>
+                        <ul style="text-align: left; display: inline-block;">
+                            <li>Total Soal: 20 Butir</li>
+                            <li>Waktu: 15 Menit</li>
+                            <li>Materi: Sesuai progres belajar Anda</li>
+                            <li>Syarat Lulus: Skor minimal 60%</li>
+                        </ul>
+                    </div>
+
+                    <div id="jlptLockMessage"
+                        style="color: #ef4444; margin-bottom: 1.5rem; display: none; font-weight: 600;">
+                        ⚠️ Anda perlu menyelesaikan minimal 1 materi untuk membuka simulasi ini.
+                    </div>
+
+                    <div style="display: grid; gap: 15px; max-width: 400px; margin: 0 auto;">
+                        <button class="btn btn-primary btn-large btn-block" id="startJlptBtn">Mulai Ujian</button>
+                    </div>
+                </div>
+
+                <div id="jlptTestScreen" style="display: none;">
+                    <div class="test-header">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 700;">
+                            <span id="jlptSectionTag"
+                                style="background: var(--primary-light); color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">BAGIAN:
+                                KOSAKATA</span>
+                            <span id="jlptTimer" style="color: #ef4444;">⏱️ 15:00</span>
+                        </div>
+                        <div
+                            style="height: 8px; background: var(--bg-secondary); border-radius: 10px; overflow: hidden; margin-bottom: 1rem;">
+                            <div id="jlptProgressBar"
+                                style="width: 0%; height: 100%; background: var(--gradient-primary); transition: width 0.3s ease;">
+                            </div>
+                        </div>
+                        <div id="jlptCounter"
+                            style="text-align: right; color: var(--text-secondary); font-size: 0.9rem;">Soal 1/20
+                        </div>
+                    </div>
+
+                    <div id="jlptQuestionArea" style="padding: 2rem 0;">
+                        <!-- Question content -->
+                    </div>
+
+                    <div
+                        style="display: flex; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-secondary" id="jlptPrevBtn" disabled style="flex: 1;">Sebelumnya</button>
+                        <button class="btn btn-primary" id="jlptNextBtn" style="flex: 1;">Selanjutnya</button>
+                        <button class="btn btn-success" id="jlptSubmitBtn"
+                            style="display: none; flex: 1;">Kumpulkan</button>
+                    </div>
+                </div>
+
+                <div id="jlptResultScreen" style="display: none; text-align: center;">
+                    <div id="jlptResultIcon" style="font-size: 6rem; margin-bottom: 1rem;">🎓</div>
+                    <h2 id="jlptResultTitle" style="font-size: 2rem;">Hasil Kelulusan</h2>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0;">
+                        <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-xl);">
+                            <div
+                                style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 700;">
+                                SKOR ANDA</div>
+                            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);"
+                                id="jlptFinalScore">0</div>
+                        </div>
+                        <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-xl);">
+                            <div
+                                style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 700;">
+                                STATUS</div>
+                            <div style="font-size: 1.5rem; font-weight: 800;" id="jlptStatusText">-</div>
+                        </div>
+                    </div>
+
+                    <div id="jlptResultText" style="margin-bottom: 2rem; color: var(--text-secondary);"></div>
+
+                    <div style="margin-top: 3rem;">
+                        <button class="btn btn-primary btn-large" id="finishJlptBtn">Kembali ke Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- AI Chat Window Removed (Moved to Page) -->
+
+    <!-- Additional Practice Modals -->
+    <!-- Listening Mode Modal -->
+    <div class="modal" id="listeningModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>🎧 Latihan Mendengarkan</h2>
+                <div class="listening-container">
+                    <div class="audio-player-box">
+                        <button class="btn-audio-huge" id="playListeningAudio">🔊 Putar Suara</button>
+                    </div>
+                    <div class="answer-box">
+                        <p>Apa yang Anda dengar?</p>
+                        <input type="text" id="listeningAnswer" placeholder="Ketik romaji/hiragana...">
+                        <button class="btn btn-primary btn-block" id="checkListening">Periksa</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Puzzle Mode Modal -->
+    <div class="modal" id="puzzleModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>🧩 Puzzle Cocokkan Kata</h2>
+                <div class="puzzle-area">
+                    <div class="puzzle-grid" id="puzzleGrid">
+                        <!-- Tiles will be here -->
+                    </div>
+                    <div class="puzzle-stats">
+                        <span>Waktu: <span id="puzzleTimer">0s</span></span>
+                        <span>Percobaan: <span id="puzzleAttempts">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grammar Builder Modal -->
+    <div class="modal" id="grammarBuilderModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>🏗️ Grammar Builder</h2>
+                <div class="builder-container">
+                    <p class="meaning-target" id="builderMeaning">"Saya adalah seorang pelajar."</p>
+                    <div class="sentence-slots" id="sentenceSlots">
+                        <!-- Dropped words go here -->
+                    </div>
+                    <div class="word-pool" id="wordPool">
+                        <!-- Draggable words go here -->
+                    </div>
+                    <div class="builder-controls">
+                        <button class="btn btn-secondary" id="resetBuilder">Reset</button>
+                        <button class="btn btn-primary" id="checkBuilder">Periksa Kalimat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pronunciation Practice Modal -->
+    <div class="modal" id="pronunciationModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>🗣️ Praktik Pengucapan</h2>
+                <div class="pronunciation-container">
+                    <div class="target-word-box">
+                        <h1 id="pronounceTargetChar">こんにちは</h1>
+                        <p id="pronounceTargetRomaji">konnichiwa</p>
+                    </div>
+                    <div class="recording-area">
+                        <div class="visualizer-mini" id="voiceVisualizer"></div>
+                        <button class="btn-record" id="recordBtn">
+                            <span class="record-icon">🎤</span>
+                        </button>
+                        <p id="recordStatus">Klik mic untuk mulai bicara...</p>
+                    </div>
+                    <div id="pronounceResult" style="display: none;" class="result-card">
+                        <div class="accuracy-score">Akurasi: <span id="pronounceAccuracy">0%</span></div>
+                        <p id="transcriptText">"..."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Memuat...</p>
+    </div>
+
+    <!-- Floating Help Button Removed -->
+
+    <script src="app.js"></script>
+</body>
+
+</html>
